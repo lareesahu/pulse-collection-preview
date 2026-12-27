@@ -1176,3 +1176,132 @@ html[data-motion="off"] .cast__fig::before { opacity: 1; }
   }
   html:not([data-motion="on"]) .lead::before { opacity: 1; }
 }
+
+
+/* ---- revision 10: the pair -------------------------------------------------------------
+   The key portrait chapters no longer show one enlarged bust. David and Meimei stand
+   together, side by side, the way the game's own conversations stage them: full-body
+   frames from the game's animated character rigs, caught on their happiest moments
+   (David waving, cheering, dropping into his playful guard; Meimei laughing with both
+   arms up, mid-hop, waving back). One shared ground line, shoulders close, both 60%+
+   of the viewport tall, inside ONE half; the copy keeps the other half. Both characters
+   stand together as the game draws them — one shared half, nothing between them.
+   Halves: 01/05/09 pair RIGHT (their light, owl and airship live on that side);
+   03 turns around — pair LEFT beneath the Book, copy right. */
+.layer--lead { z-index: 5; }
+.lead--pair { display: flex; align-items: flex-end; justify-content: center; gap: 0;
+  -webkit-mask-image: none; mask-image: none; }
+.lead--pair img { height: 100%; width: auto; max-width: none; }
+.lead--pair .lead__meimei { height: var(--mk, 72%); margin-right: var(--mov, -8%); position: relative; z-index: 2; }
+.lead--pair .lead__david { position: relative; z-index: 1; }
+
+[data-chapter="01"] .lead--pair { --lx: 73%; --lh: 66svh; --ly: .6%; --lit: 255 198 124; }
+[data-chapter="03"] .lead--pair { --lx: 73%; --lh: 62svh; --ly: .6%; --lit: 255 146 84; }
+[data-chapter="05"] .lead--pair { --lx: 69%; --lh: 64svh; --ly: .6%; --lit: 168 176 255; }
+/* 03: the Book hangs top-right above its pair, clear of the copy on the left */
+@media (min-width: 821px) and (orientation: landscape) {
+  .chapter[data-chapter="03"] .layer--mid { align-items: flex-start; justify-content: flex-end; padding: 0 3vw 0 0; }
+  [data-chapter="03"] .guardian { margin-top: clamp(64px, 11svh, 120px); }
+  [data-chapter="03"] .guardian img { --mid-w: min(33vw, 430px); --mid-y: 5%; }
+}
+@media (min-width: 821px) and (orientation: landscape) and (max-height: 780px) {
+  [data-chapter="03"] .guardian { margin-top: 28px; }
+  [data-chapter="03"] .guardian img { --mid-w: min(28vw, 360px); }
+}
+
+[data-chapter="09"] .lead--pair { --lx: 27%; --lh: 64svh; --ly: .6%; --lit: 255 214 150; }
+
+/* Portrait phones and tablets: the pair stands side by side across the upper half,
+   the copy keeps the lower half. Height is capped by the width so two bodies always fit;
+   the script then slides/shrinks the pair so its feet rest exactly on the copy's top edge. */
+@media (max-width: 820px) {
+  .lead--pair { --lh: min(44svh, 96vw); }
+  [data-chapter="01"] .lead--pair { --lx: 50%; --lh: min(44svh, 96vw); --ly: 39svh; }
+  [data-chapter="03"] .lead--pair { --lx: 50%; --lh: min(40svh, 88vw); --ly: 36svh; }
+  [data-chapter="05"] .lead--pair { --lx: 50%; --lh: min(44svh, 96vw); --ly: 37svh; }
+  [data-chapter="09"] .lead--pair { --lx: 50%; --lh: min(40svh, 88vw); --ly: 34svh; }
+}
+/* very short portrait phones (320x568, 360x640): the copy block fills two thirds of the height,
+   so the pair stands in the top clear band and its feet dissolve into the wash behind the words —
+   the layer drops under the stage wash so the type never sits on raw colour */
+@media (orientation: portrait) and (max-width: 820px) and (max-height: 650px) {
+  html[data-motion="on"] .chapter .layer--lead { z-index: 3; }
+  .lead--pair { --lx: 50%; --lh: min(46svh, 96vw); --ly: 37svh;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, .5) 74%, transparent 90%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, .5) 74%, transparent 90%); }
+  [data-chapter="01"] .lead--pair { --lh: min(46svh, 96vw); --ly: 38svh; }
+  [data-chapter="03"] .lead--pair { --lh: min(44svh, 92vw); --ly: 37svh; }
+  [data-chapter="05"] .lead--pair { --lh: min(46svh, 96vw); --ly: 36svh; }
+  [data-chapter="09"] .lead--pair { --lh: min(44svh, 92vw); --ly: 34svh; }
+}
+/* short landscape: copy is a column on its side, the pair stands in the open half */
+@media (orientation: landscape) and (max-height: 520px) {
+  .lead--pair { -webkit-mask-image: none; mask-image: none; }
+  [data-chapter="01"] .lead--pair { --lx: 78%; --lh: 82svh; --ly: .6%; }
+  [data-chapter="03"] .lead--pair { --lx: 78%; --lh: 80svh; --ly: .6%; }
+  [data-chapter="05"] .lead--pair { --lx: 78%; --lh: 80svh; --ly: .6%; }
+  [data-chapter="09"] .lead--pair { --lx: 24%; --lh: 80svh; --ly: .6%; }
+  /* 03 in short landscape: the pair eases to 68svh so its Book can hang above, top-right */
+  [data-chapter="03"] .lead--pair { --lx: 78%; --lh: 68svh; }
+  .chapter[data-chapter="03"] .layer--mid { align-items: flex-start; justify-content: flex-end; padding: 0 var(--pad, 14px) 0 0; }
+  [data-chapter="03"] .guardian { margin-top: clamp(36px, 9svh, 46px); }
+  [data-chapter="03"] .guardian img { --mid-w: min(20vw, 112px); --mid-y: 0; }
+}
+/* reduced motion: the pair sits centred inside the static picture above the words */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .lead--pair { left: 50% !important; height: min(var(--lh, 60svh), 90%) !important; }
+}
+
+/* portrait phones where the copy block leaves too little clear height (320x568, 375x667):
+   the script tags the chapter .pair-wash — the pair stands larger in the top band and its
+   lower half dissolves into the stage wash, which sits above this layer, so the type stays clean */
+.chapter.pair-wash .layer--lead { z-index: 3; }
+.chapter.pair-wash .lead--pair {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, .5) 74%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 56%, rgba(0, 0, 0, .5) 74%, transparent 90%);
+}
+
+
+/* 09 on portrait phones and tablets: the finale's gold horizon — airship, stag, rainbow —
+   glows straight behind the words. A soft scrim tied to the copy block sits behind the
+   words only; it begins under the pair's faces, so they stay bright and untouched. */
+@media (orientation: portrait) and (max-width: 820px) {
+  .chapter[data-chapter="09"] .copy::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: -6px; bottom: 0; left: -50vw; right: -50vw;
+    background: linear-gradient(180deg,
+      rgba(15, 10, 34, 0) 0,
+      rgba(15, 10, 34, .74) 6px,
+      rgba(15, 10, 34, .88) 16px,
+      rgba(15, 10, 34, .93) 34px,
+      rgba(15, 10, 34, .94) 100%);
+  }
+}
+@media (orientation: portrait) and (max-width: 344px) {
+  .chapter[data-chapter="09"] .copy::before { top: -4px; }
+}
+/* taller portrait screens leave room above the eyebrow: a long feather keeps the scrim
+   edge invisible and still lands full strength at the words */
+@media (orientation: portrait) and (min-width: 345px) and (max-width: 380px) and (min-height: 600px) {
+  .chapter[data-chapter="09"] .copy::before {
+    top: -22px;
+    background: linear-gradient(180deg,
+      rgba(15, 10, 34, 0) 0,
+      rgba(15, 10, 34, .5) 10px,
+      rgba(15, 10, 34, .82) 22px,
+      rgba(15, 10, 34, .9) 34px,
+      rgba(15, 10, 34, .94) 100%);
+  }
+}
+@media (orientation: portrait) and (min-width: 381px) and (max-width: 820px) {
+  .chapter[data-chapter="09"] .copy::before {
+    top: -110px;
+    background: linear-gradient(180deg,
+      rgba(15, 10, 34, 0) 0,
+      rgba(15, 10, 34, .16) 36px,
+      rgba(15, 10, 34, .55) 74px,
+      rgba(15, 10, 34, .84) 110px,
+      rgba(15, 10, 34, .92) 150px,
+      rgba(15, 10, 34, .94) 100%);
+  }
+}

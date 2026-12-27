@@ -9,6 +9,8 @@
     return {
       el: el,
       stage: el.querySelector('.stage'),
+      lead: el.querySelector('.lead--pair'),
+      copy: el.querySelector('.copy'),
       link: document.querySelector('.rail a[data-go="' + el.id + '"]'),
       top: 0, h: 0, stageH: 0, travel: 1, fade: 0.2, fadePx: 0,
       lastP: -1, lastFade: -1, lastCf: -1, lastOut: -1, active: null, inert: null
@@ -36,7 +38,52 @@
       c.fade = clamp(c.fadePx / c.travel, 0.03, 0.6);
       if (wasStatic) c.lastP = -1;
     }
+    fitPairs();
     update(true);
+  }
+
+  // Rev 10: on tall portrait phones the paired cast stands side by side across the upper
+  // half, its feet resting just above the copy block — never behind the words. The CSS
+  // gives each chapter its preferred ceiling; here we only shrink the pair when the height
+  // left above the copy is smaller than that, and pin its baseline to the copy's top edge.
+  var PAIR_CAP = { 'ch-01': [0.44, 0.96], 'ch-03': [0.40, 0.88], 'ch-05': [0.44, 0.96], 'ch-09': [0.40, 0.88] };
+  function fitPairs() {
+    var fit = motionOn() && window.matchMedia('(orientation: portrait) and (max-width: 820px)').matches;
+    for (var i = 0; i < chapters.length; i++) {
+      var c = chapters[i];
+      if (!c.lead || !c.copy) continue;
+      if (!fit) {
+        c.el.classList.remove('pair-wash');
+        c.lead.style.removeProperty('--lx');
+        c.lead.style.removeProperty('--lh');
+        c.lead.style.removeProperty('--ly');
+        continue;
+      }
+      var cap = PAIR_CAP[c.el.id] || [0.42, 0.94];
+      var stageH = c.stage.clientHeight;
+      var base = Math.min(cap[0] * stageH, cap[1] * window.innerWidth);
+      var copyH = c.copy.offsetHeight;
+      var gap = 20, topPad = 58;
+      var room = stageH - copyH - gap - topPad;
+      if (room < 0.38 * stageH) {
+        // too little clear height above the words: the pair stands in the top band and its
+        // lower half dissolves into the stage wash, with the lead layer under the wash
+        // the pair parks just under the header and is sized so the FACE zone of the shorter
+        // character (Meimei, 72% of David's height) always clears the top of the copy
+        var copyTop = stageH - copyH;
+        var lh = Math.min(base, 0.46 * stageH, (copyTop - topPad - 6) / 0.5392);
+        lh = Math.max(120, lh);
+        c.el.classList.add('pair-wash');
+        c.lead.style.setProperty('--lx', '50%');
+        c.lead.style.setProperty('--lh', Math.round(lh) + 'px');
+        c.lead.style.setProperty('--ly', Math.round(stageH - topPad - lh) + 'px');
+      } else {
+        c.el.classList.remove('pair-wash');
+        c.lead.style.removeProperty('--lx');
+        c.lead.style.setProperty('--lh', Math.round(Math.min(base, room)) + 'px');
+        c.lead.style.setProperty('--ly', Math.round(copyH + gap) + 'px');
+      }
+    }
   }
 
   function update(force) {
