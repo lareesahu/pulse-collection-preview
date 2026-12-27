@@ -1,0 +1,48 @@
+/* David and his Meimei — design tokens
+   game: existing gameplay CSS root. reference: approved woodland direction.
+   art + extension: proposed for the landing, brand centre and case. */
+:root {
+  /* game root */
+  --forest: #10291F;
+  --garnet: #481C27;
+  --gold: #E2AB67;
+  --brass: #D0AD69;
+  --cream: #FFF1D3;
+  --paper: #F4E1BD;
+  --ink: #382720;
+  --enamel: #7B302F;
+  /* approved woodland reference */
+  --ref-rosewood: #572629;
+  --ref-pine: #123C31;
+  --ref-oat: #D9B875;
+  --ref-linen: #F2E6C8;
+  --ref-moss: #132F28;
+  /* art palette — sampled from the supplied scenes */
+  --art-night: #1B1D3F;
+  --art-violet: #383E7F;
+  --art-ridge: #6F71C9;
+  --art-glow: #C3CBF0;
+  --grove-shade: #1F2A14;
+  --grove-moss: #374526;
+  --grove-leaf: #6D7A4C;
+  --grove-sun: #C7BD76;
+  --amber-char: #3A1F26;
+  --ember: #DF5441;
+  --amber: #F08858;
+  --flare: #F9D176;
+  --honey: #EBB447;
+  --rose-haze: #CBA2AF;
+  --violet-haze: #9C84A5;
+  /* extension */
+  --night: #0A1C15;
+  --line: #D0AD6933;
+  --scrim: #0A1C15D9;
+  /* type */
+  --font-display: CaseMeimeiSerif, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-accent: CaseMeimeiItalic, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* space + motion */
+  --pad: clamp(20px, 5.5vw, 92px);
+  --ui: 200ms cubic-bezier(.2, .7, .3, 1);
+  --arrival: 600ms cubic-bezier(.2, .7, .3, 1);
+}
