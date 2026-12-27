@@ -33,8 +33,7 @@ html{overflow-x:clip}
 }
 
 /* contract section 5, shared case-study order, step 11 — the project CTA.
-   The external collection repository (lareesahu/pulse-case-studies) stays untouched: this
-   module is inserted into the v4-served copies only, by _build/collection_cta.py.
+   Shared module inserted into the v4-served copies only, by _build/collection_cta.py.
    Copy, colours and button treatment mirror the global CTA the shell routes close with
    (assets/styles.css .btn / .btn-light on the navy band), so a case page ends the same way
    the rest of the site does without loading the shell sheets onto these pages. Colours are
@@ -43,8 +42,8 @@ html{overflow-x:clip}
 /* Specificity, not styling. The host sheet (style.css) carries element-level rules
    such as `.case-static p{color:var(--muted)}` and `.case-static a{color:inherit}`.
    At (0,1,1) they outrank a bare module class at (0,1,0), which is how the primary
-   CTA painted ice text on its own ice background before hover (Lareesa, 2026-10-04,
-   /portfolio-collection/elg.html, FB-12). So the section is scoped to `main` and its
+   CTA painted ice text on its own ice background before hover
+   (/portfolio-collection/elg.html, FB-12). So the section is scoped to `main` and its
    children to `.case-cta`, putting them at (0,1,1)/(0,2,0) — above the host rules and
    independent of where the module is injected (the DOM puts the CTA under
    `article.case-static` on some case pages and directly under `main` on others).

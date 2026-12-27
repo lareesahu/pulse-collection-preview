@@ -1,0 +1,44 @@
+{
+ "marks": {
+  "wordmark-stacked": "David and his Meimei — stacked lockup",
+  "wordmark-wide": "David and his Meimei — wide lockup",
+  "emblem": "Portal-heart emblem",
+  "monogram": "DM monogram"
+ },
+ "tones": {
+  "cream": "#FFF1D3",
+  "brass": "#D0AD69",
+  "ink": "#382720"
+ },
+ "files": [
+  "emblem-brass.png",
+  "emblem-brass.svg",
+  "emblem-cream.png",
+  "emblem-cream.svg",
+  "emblem-gold.png",
+  "emblem-gold.svg",
+  "emblem-ink.png",
+  "emblem-ink.svg",
+  "favicon.png",
+  "favicon.svg",
+  "monogram-brass.png",
+  "monogram-brass.svg",
+  "monogram-cream.png",
+  "monogram-cream.svg",
+  "monogram-ink.png",
+  "monogram-ink.svg",
+  "wordmark-stacked-brass.png",
+  "wordmark-stacked-brass.svg",
+  "wordmark-stacked-cream.png",
+  "wordmark-stacked-cream.svg",
+  "wordmark-stacked-ink.png",
+  "wordmark-stacked-ink.svg",
+  "wordmark-wide-brass.png",
+  "wordmark-wide-brass.svg",
+  "wordmark-wide-cream.png",
+  "wordmark-wide-cream.svg",
+  "wordmark-wide-ink.png",
+  "wordmark-wide-ink.svg"
+ ],
+ "raster": "PNG at 1400 / 900 / 512 / 256 px, transparent background; favicon.svg is 96 px tile"
+}

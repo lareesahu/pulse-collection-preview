@@ -1053,3 +1053,126 @@ html[data-motion="off"] .cast__fig::before { opacity: 1; }
 @media (orientation: portrait) and (max-height: 700px) {
   [data-chapter="02"] .layer--cast { display: none; }
 }
+
+
+/* ---- revision 8: the lead characters at visual-novel scale -----------------------------
+   The game's own waist-up visual-novel plates stand as the foreground figure of a chapter,
+   rising 60-66% of the viewport out of the bottom edge (a bust cut by the frame, the way a
+   visual novel stages a speaker). One lead per scene, on the side the copy leaves open:
+   01 David at the threshold, 03 Meimei before the Book, 05 David beneath the owl, 09 Meimei
+   under the ship. The odd chapters lead and the even ones open wide, so the journey keeps
+   breathing room between its close shots. */
+.lead {
+  position: absolute; left: var(--lx, 72%); bottom: var(--ly, 0%);
+  height: var(--lh, 66svh);
+  line-height: 0; pointer-events: none;
+  --e: clamp(0, calc((var(--p, 0) - .03) / .2), 1);
+  opacity: var(--e);
+  transform-origin: 50% 100%;
+  transform: translate3d(-50%, calc((1 - var(--e)) * 4%), 0) scaleX(var(--flip, 1));
+  will-change: transform, opacity;
+}
+.lead img { display: block; height: 100%; width: auto; max-width: none;
+  filter: drop-shadow(0 22px 28px rgba(6, 4, 18, .44)); }
+.lead::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: 200%; height: 130%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(var(--lit, 255 200 140) / .3), transparent 72%);
+  filter: blur(30px); opacity: var(--e); }
+
+/* 01 the threshold — David turns toward the glowing arch, the whole valley beyond him */
+[data-chapter="01"] .lead { --lx: 72%; --lh: 66svh; --lit: 255 198 124; --ly: -1%; }
+
+/* 03 the living Book — Meimei stands before the Book, resolute */
+[data-chapter="03"] .lead { --lx: 52%; --lh: 62svh; --lit: 255 146 84; --ly: -1%; }
+
+/* 05 guardian of wisdom — David stands beneath the owl, one hand open toward it */
+[data-chapter="05"] .lead { --lx: 50%; --lh: 64svh; --lit: 168 176 255; --ly: -1%; }
+
+/* 09 beyond the horizon — Meimei laughing under the ship, more road ahead */
+[data-chapter="09"] .lead { --lx: 70%; --lh: 64svh; --lit: 255 214 150; --ly: -1%; }
+
+/* Portrait and narrow screens: the bust rises above the copy block. The plate's lower edge
+   fades into the scene rather than ending in a cut, and 03 is lifted so Meimei's face clears
+   the title on every portrait phone and tablet. */
+@media (max-width: 820px) {
+  .lead { --lh: 62svh;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, rgba(0, 0, 0, .6) 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 70%, rgba(0, 0, 0, .6) 86%, transparent 100%); }
+  [data-chapter="01"] .lead { --lx: 66%; --lh: 60svh; }
+  [data-chapter="03"] .lead { --lx: 63%; --lh: 60svh; --ly: 18svh; }
+  [data-chapter="05"] .lead { --lx: 62%; --lh: 60svh; }
+  [data-chapter="09"] .lead { --lx: 64%; --lh: 60svh; --ly: 33svh; }
+}
+/* Tall portrait phones (390x844 and up): 09 Meimei sits behind the copy block at rest, so lift
+   her so her face clears the label while her body still dissolves behind the text. */
+@media (max-width: 820px) and (min-height: 730px) {
+  [data-chapter="01"] .lead { --ly: 13svh; }
+}
+/* Short portrait phones (375x667): lift 01 so David's face clears the title and intro. */
+@media (orientation: portrait) and (max-width: 820px) and (max-height: 700px) {
+  [data-chapter="01"] .lead { --ly: 24svh; }
+  /* the lifted Meimei reaches the Book on these heights, so the Book sits smaller and higher */
+  [data-chapter="03"] { --mid-top: 6svh; }
+  [data-chapter="03"] .guardian img { --mid-wm: 62vw; max-width: 250px; }
+}
+/* ---- revision 9: short portrait phones (320x568, 360x640) — close-crop staging ------------
+   The copy block fills most of this height, so the rhythm tightens a little (controls stay at
+   44px), the wash rises under the words (09's gold airship no longer sits behind the title), and
+   the leads come back in 01, 03 and 09 as close crops ABOVE the copy: the face sits in the clear
+   band under the header, the bust dissolves behind the text. 05 keeps the bust it already had. */
+@media (orientation: portrait) and (max-height: 650px) {
+  .copy { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .copy__label { margin-bottom: 6px; }
+  .copy__body { margin-top: 6px; line-height: 1.46; }
+  .hero__intro { margin-top: 10px; }
+  .hero__body { margin-top: 8px; }
+  .copy__actions { margin-top: 12px; gap: 6px 12px; }
+  .ending-links { margin-top: 8px; }
+  .btn { min-height: 44px; padding: 10px 20px; }
+
+  .stage::before, .chapter[data-side="right"] .stage::before { height: 96%; }
+  /* 01: the cream collar sits right behind the title at 320 — a firmer wash between 45% and 80% */
+  [data-chapter="01"] .stage::before {
+    background: linear-gradient(0deg, rgb(var(--scrim-c) / .97) 0%, rgb(var(--scrim-c) / .94) 34%,
+      rgb(var(--scrim-c) / .88) 54%, rgb(var(--scrim-c) / .70) 70%, rgb(var(--scrim-c) / .36) 82%,
+      rgb(var(--scrim-c) / .12) 93%, rgb(var(--scrim-c) / 0) 100%);
+  }
+  /* 09: gold airship behind the eyebrow and title — the strongest wash of the set */
+  [data-chapter="09"] .stage::before {
+    background: linear-gradient(0deg, rgb(var(--scrim-c) / .97) 0%, rgb(var(--scrim-c) / .95) 36%,
+      rgb(var(--scrim-c) / .90) 56%, rgb(var(--scrim-c) / .70) 72%, rgb(var(--scrim-c) / .42) 84%,
+      rgb(var(--scrim-c) / .15) 94%, rgb(var(--scrim-c) / 0) 100%);
+  }
+
+  [data-chapter="01"] .layer--lead,
+  [data-chapter="03"] .layer--lead,
+  [data-chapter="09"] .layer--lead { display: block; }
+  [data-chapter="01"] .lead { --lx: 66%; --lh: 52svh; --ly: 33svh; }
+  [data-chapter="03"] .lead { --lx: 66%; --lh: 60svh; --ly: 33svh; }
+  [data-chapter="05"] .lead { --ly: 7svh; }
+  [data-chapter="09"] .lead { --lx: 66%; --lh: 46svh; --ly: 64svh; }
+
+  /* 03: the Book sits smaller and higher so Meimei's antlers pass beneath it */
+  [data-chapter="03"] { --mid-top: 2svh; }
+  [data-chapter="03"] .guardian img { --mid-wm: 44vw; max-width: 160px; }
+}
+
+/* Narrow landscape (tablet landscape / small laptops): the title on ch05 reaches further right, so
+   David stands a little to the right of centre to keep his face clear of the words. */
+@media (min-width: 821px) and (max-width: 1080px) and (orientation: landscape) {
+  [data-chapter="05"] .lead { --lx: 57%; }
+}
+/* Reduced motion: the chapter becomes a static stack (picture above, words below). The lead
+   stands inside the picture at full opacity, scaled to the picture's own height, so nothing is
+   ever invisible or covered by the copy. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .layer--lead {
+    display: block; position: absolute; left: 0; right: 0; top: 0; bottom: auto;
+    height: auto; aspect-ratio: 16 / 10; z-index: 2; pointer-events: none;
+  }
+  html:not([data-motion="on"]) .lead {
+    bottom: 0; height: min(var(--lh, 60svh), 98%);
+    opacity: 1 !important; transform: translateX(-50%) scaleX(var(--flip, 1)) !important;
+  }
+  html:not([data-motion="on"]) .lead::before { opacity: 1; }
+}

@@ -1,0 +1,16 @@
+{
+ "set": "Interface icons",
+ "size": "24 px grid, 1.6 px stroke, round caps",
+ "count": 8,
+ "names": [
+  "portal",
+  "heart",
+  "spark",
+  "dialogue",
+  "save",
+  "home",
+  "restart",
+  "guardian"
+ ],
+ "note": "Drawn for the presentation. Demonstrations of the interface, not captured game UI."
+}
